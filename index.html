@@ -8,10 +8,11 @@
   </head>
   <body>
     <header>
-      <h1>Biblioteka</h1>
+      <div>
+        <h1>Biblioteka</h1>
 
-      <p>Przykładowa aplikacja rozwijana podczas laboratoriów.</p>
-
+        <p>Przykładowa aplikacja rozwijana podczas laboratoriów.</p>
+      </div>
       <nav>
         <a href="#about">O bibliotece</a>
         <a href="#books">Książki</a>
@@ -24,6 +25,14 @@
       <section id="about">
         <h2>O bibliotece</h2>
 
+        <p>Przykładowa aplikacja rozwijana podczas laboratoriów.</p>
+
+        <img
+          src="images/library.jpg"
+          alt="Wnętrze biblioteki"
+          class="library-image"
+        />
+
         <p>
           Witaj w przykładowej Bibliotece. W kolejnych laboratoriach ta prosta
           strona zostanie rozbudowana do aplikacji działającej w Django.
@@ -35,17 +44,13 @@
           wypożyczeniami.
         </p>
 
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Book_icon_1.svg/512px-Book_icon_1.svg.png"
-          alt="Ikona książki"
-          width="120"
-        />
+        <img src="images/book-icon.png" alt="Ikona książki" width="120" />
       </section>
 
       <section id="search">
         <h2>Wyszukaj książkę</h2>
 
-        <form method="get">
+        <form class="search-form" method="get">
           <div>
             <label for="query">Tytuł książki:</label>
             <input
@@ -105,58 +110,65 @@
             </tr>
           </tbody>
         </table>
+        <div class="book-list">
+          <article class="book-card">
+            <h3>Solaris</h3>
 
-        <article>
-          <h3>Solaris</h3>
+            <div class="book-info">
+              <p><strong>Autor:</strong> Stanisław Lem</p>
 
-          <div class="book-info">
-            <p><strong>Autor:</strong> Stanisław Lem</p>
+              <p><strong>Rok wydania:</strong> 1961</p>
+            </div>
 
-            <p><strong>Rok wydania:</strong> 1961</p>
-          </div>
+            <p>
+              Powieść science fiction opowiadająca o próbie kontaktu człowieka z
+              obcą formą inteligencji.
+            </p>
+          </article>
 
-          <p>
-            Powieść science fiction opowiadająca o próbie kontaktu człowieka z
-            obcą formą inteligencji.
-          </p>
-        </article>
+          <article class="book-card">
+            <h3>Lalka</h3>
 
-        <article>
-          <h3>Lalka</h3>
+            <div class="book-info">
+              <p><strong>Autor:</strong> Bolesław Prus</p>
+              <p><strong>Rok wydania:</strong> 1890</p>
+            </div>
 
-          <p><strong>Autor:</strong> Bolesław Prus</p>
+            <p>
+              Powieść przedstawiająca historię Stanisława Wokulskiego oraz
+              społeczeństwo XIX-wiecznej Warszawy.
+            </p>
+          </article>
 
-          <p>
-            Powieść przedstawiająca historię Stanisława Wokulskiego oraz
-            społeczeństwo XIX-wiecznej Warszawy.
-          </p>
-        </article>
+          <article class="book-card">
+            <h3>Hobbit</h3>
 
-        <article>
-          <h3>Hobbit</h3>
+            <div class="book-info">
+              <p><strong>Autor:</strong> J.R.R. Tolkien</p>
+              <p><strong>Rok wydania:</strong> 1937</p>
+            </div>
 
-          <p><strong>Autor:</strong> J.R.R. Tolkien</p>
+            <p>
+              Historia wyprawy Bilba Bagginsa, który opuszcza spokojny dom i
+              wyrusza w niebezpieczną podróż.
+            </p>
+          </article>
 
-          <p>
-            Historia wyprawy Bilba Bagginsa, który opuszcza spokojny dom i
-            wyrusza w niebezpieczną podróż.
-          </p>
-        </article>
+          <article class="book-card">
+            <h3>Mały Książę</h3>
 
-        <article>
-          <h3>Mały Książę</h3>
+            <div class="book-info">
+              <p><strong>Autor:</strong> Antoine de Saint-Exupéry</p>
 
-          <div class="book-info">
-            <p><strong>Autor:</strong> Antoine de Saint-Exupéry</p>
+              <p><strong>Rok wydania:</strong> 1943</p>
+            </div>
 
-            <p><strong>Rok wydania:</strong> 1943</p>
-          </div>
-
-          <p>
-            Opowieść o podróży Małego Księcia i jego spotkaniach z mieszkańcami
-            różnych planet.
-          </p>
-        </article>
+            <p>
+              Opowieść o podróży Małego Księcia i jego spotkaniach z
+              mieszkańcami różnych planet.
+            </p>
+          </article>
+        </div>
       </section>
 
       <section id="rules">
