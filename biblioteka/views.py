@@ -1,38 +1,23 @@
-
 from django.shortcuts import render
+
+from .models import Author, Book
 
 
 def home(request):
+    context = {
+        "books_count": Book.objects.count(),
+        "authors_count": Author.objects.count(),
+    }
+
     return render(
         request,
         "biblioteka/home.html",
+        context,
     )
 
 
 def book_list(request):
-    books = [
-        {
-            "title": "Solaris",
-            "author": "Stanisław Lem",
-            "year": 1961,
-            "available": True,
-            "category": "Science Fiction",
-        },
-        {
-            "title": "Lalka",
-            "author": "Bolesław Prus",
-            "year": 1890,
-            "available": False,
-            "category": "Fiction",
-        },
-        {
-            "title": "Hobbit",
-            "author": "J.R.R. Tolkien",
-            "year": 1937,
-            "available": True,
-            "category": "Fantasy",
-        },
-    ]
+    books = Book.objects.all()
 
     context = {
         "books": books,
@@ -46,11 +31,7 @@ def book_list(request):
 
 
 def author_list(request):
-    authors = [
-        "Stanisław Lem",
-        "Bolesław Prus",
-        "J.R.R. Tolkien",
-    ]
+    authors = Author.objects.all()
 
     context = {
         "authors": authors,
@@ -68,4 +49,3 @@ def contact(request):
         request,
         "biblioteka/contact.html",
     )
-
