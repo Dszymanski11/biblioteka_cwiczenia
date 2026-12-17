@@ -1,0 +1,12 @@
+{% extends "biblioteka/base.html" %} {% block title %} Autorzy — Biblioteka
+{%endblock %} {% block content %}
+<section>
+  <h2>Lista autorów</h2>
+
+  <ul>
+    {% for author in authors %}
+    <li>{{ author }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

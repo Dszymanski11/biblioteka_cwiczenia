@@ -1,0 +1,20 @@
+{% extends "biblioteka/base.html" %} {% block title %} Strona główna —
+Biblioteka {% endblock %} {% block content %} {% load static %}
+<section id="about">
+  <h2>Witaj w Bibliotece</h2>
+
+  <img
+    src="{% static 'biblioteka/images/library.jpg' %}"
+    alt="Wnętrze biblioteki"
+    class="library-image"
+  />
+
+  <p>Projekt ćwiczeniowy rozwijany podczas laboratoriów.</p>
+
+  <p>
+    W kolejnych zajęciach aplikacja będzie rozbudowywana o bazę danych,
+    formularze i logowanie użytkowników.
+  </p>
+</section>
+
+{% endblock %}
