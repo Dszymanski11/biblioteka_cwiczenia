@@ -1,4 +1,5 @@
 from django.shortcuts import get_object_or_404, redirect, render
+
 from .forms import AuthorForm, BookForm
 
 from .models import Author, Book
@@ -123,9 +124,12 @@ def book_add(request):
         form = BookForm(request.POST)
 
         if form.is_valid():
-            form.save()
+            book = form.save()
 
-            return redirect("book_list")
+            return redirect(
+                "book_detail",
+                book_id=book.id,
+                )
 
     else:
         form = BookForm()
@@ -164,3 +168,63 @@ def author_add(request):
         context,
     )
 
+
+def book_edit(request, book_id):
+    book = get_object_or_404(
+        Book,
+        id=book_id,
+    )
+
+    if request.method == "POST":
+        form = BookForm(
+            request.POST,
+            instance=book,
+        )
+
+        if form.is_valid():
+            form.save()
+
+            return redirect(
+                "book_detail",
+                book_id=book.id,
+            )
+
+    else:
+        form = BookForm(
+            instance=book,
+        )
+
+    context = {
+        "form": form,
+        "book": book,
+    }
+
+    return render(
+        request,
+        "biblioteka/book_form.html",
+        context,
+    )
+
+
+def book_delete(request, book_id):
+    book = get_object_or_404(
+        Book,
+        id=book_id,
+    )
+
+    if request.method == "POST":
+        book.delete()
+
+        return redirect(
+            "book_list",
+        )
+
+    context = {
+        "book": book,
+    }
+
+    return render(
+        request,
+        "biblioteka/book_confirm_delete.html",
+        context,
+    )

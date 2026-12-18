@@ -35,9 +35,15 @@ Biblioteka {% endblock %} {% block content %}
 
   {% endif %}
 
-  <p>
+  <div class="form-actions">
+    <a class="button-link" href="{% url 'book_edit' book.id %}"> Edytuj </a>
+
+    <a class="button-link danger-link" href="{% url 'book_delete' book.id %}">
+      Usuń
+    </a>
+
     <a class="button-link" href="{% url 'book_list' %}"> Powrót do listy </a>
-  </p>
+  </div>
 </section>
 
 {% endblock %}
